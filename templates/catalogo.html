@@ -1,0 +1,377 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<main class="products">
+    <div class="tabs container">
+        <input type="radio" name="tabs" id="tab1" checked="checked" class="tabInput" value="1">
+        <label for="tab1">Ropa</label>
+        <div class="tab" id="ropa">
+            <div class="swiper mySwiper-2" id="swiper1">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/invent1.png') }}" alt="Producto 1">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 80.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/invent2.png') }}" alt="Producto 2">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 430.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/invent3.png') }}" alt="Producto 3">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 340.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/cham1.jpg') }}" alt="Producto 3">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 340.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/cham2.png') }}" alt="Producto 3">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 340.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/cham3.png') }}" alt="Producto 3">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 340.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/cham4.png') }}" alt="Producto 3">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 340.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+
+        <input type="radio" name="tabs" id="tab2" class="tabInput" value="2">
+        <label for="tab2">Variedad</label>
+        <div class="tab" id="variedad">
+            <div class="swiper mySwiper-2" id="swiper2">
+                <div class="swiper-wrapper">
+                    
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/invent4.png') }}" alt="Producto 4">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 80.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/invent5.png') }}" alt="Producto 5">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 430.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/invent6.png') }}" alt="Producto 6">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 340.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+
+        <input type="radio" name="tabs" id="tab3" class="tabInput" value="3">
+        <label for="tab3">Adornos</label>
+        <div class="tab" id="adorno">
+            <div class="swiper mySwiper-2" id="swiper3">
+                <div class="swiper-wrapper">
+                    
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/arbol1.png') }}" alt="Producto 4">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 80.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/arbol2.png') }}" alt="Producto 5">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 430.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/arbol3.png') }}" alt="Producto 6">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 340.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/luces1.png') }}" alt="Producto 6">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 340.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/luces2.png') }}" alt="Producto 6">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 340.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/luces3.png') }}" alt="Producto 6">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 340.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/esfe1.png') }}" alt="Producto 6">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 340.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/esfe2.png') }}" alt="Producto 6">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 340.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/esfe3.png') }}" alt="Producto 6">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 340.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+
+        <input type="radio" name="tabs" id="tab4" class="tabInput" value="4">
+        <label for="tab4">Envolturas de regalo</label>
+        <div class="tab" id="regalo">
+            <div class="swiper mySwiper-2" id="swiper4">
+                <div class="swiper-wrapper">
+                    
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/invent7.png') }}" alt="Producto 7">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 80.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/invent8.png') }}" alt="Producto 8">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 430.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="swiper-slide">
+                        <div class="product">
+                            <div class="product-img">
+                                <h4>Nuevo</h4>
+                                <img src="{{ url_for('static', filename='images/invent9.png') }}" alt="Producto 9">
+                            </div>
+                            <div class="product-txt">
+                                <h4>Producto</h4>
+                                <p>calidad premium</p>
+                                <span class="price">Bs 340.80</span>
+                                <a href="{{ url_for('compra') }}" class="btn-1">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+{% endblock %}

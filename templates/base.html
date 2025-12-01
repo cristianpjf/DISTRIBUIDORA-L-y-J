@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Distribuidora L Y J{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="menu container">
+            <img class="logo-1" src="{{ url_for('static', filename='images/logo1.png') }}" alt="Logo L Y J">
+            <input type="checkbox" id="menu">
+            <label for="menu">
+                <img src="{{ url_for('static', filename='images/menu.png') }}" class="menu-icono" alt="Menú">
+            </label>
+            <nav class="navbar">
+                <div class="menu-1">
+                    <ul>
+                        <li><a href="{{ url_for('index') }}">Inicio</a></li>
+                        <li><a href="{{ url_for('catalogo') }}">Catalogo</a></li>
+                        <li><a href="{{ url_for('login') }}">Login</a></li>
+                    </ul>
+                </div>
+
+                <img class="logo-2" src="{{ url_for('static', filename='images/logo1.png') }}" alt="Logo L Y J">
+
+                <div class="menu-2">
+                    <ul>
+                        <li><a href="{{ url_for('informacion') }}">Horario</a></li>
+                    </ul>
+                    <div class="socials">
+                        <a href="https://www.facebook.com/people/Importadora-L-J/61584386345306/">
+                            <div class="social">
+                                <img src="{{ url_for('static', filename='images/s1.svg') }}" alt="Social 1">
+                            </div>
+                        </a>
+                        <a href="https://w.app/kc32lo">
+                            <div class="social">
+                                <img src="{{ url_for('static', filename='images/s2.svg') }}" alt="Social 2">
+                            </div>
+                        </a>
+                        <a href="https://vt.tiktok.com/ZSfqWJANR/">
+                            <div class="social">
+                                <img src="{{ url_for('static', filename='images/s3.svg') }}" alt="Social 3">
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header>
+
+    <div class="header-content container">
+        <div class="swiper mySwiper-1">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="slider">
+                        <div class="slider-txt">
+                            <h1>Ropa</h1>
+                            <p>
+                                Camisetas ligeras y cómodas con frases divertidas como “Santa Squad”, 
+                                “Feliz Navidad” o “Let it Snow”. Diseños desde minimalistas hasta 
+                                ilustraciones caricaturescas. Perfectas para atuendos casuales o 
+                                para combinar con tus seres queridos.
+                            </p>
+                            <div class="botones">
+                                <a href="{{ url_for('catalogo') }}#ropa" class="btn-1">Catalogo</a>
+                            </div>
+                        </div>
+                        <div class="slider-img">
+                            <img src="{{ url_for('static', filename='images/slider1.png') }}" alt="Ropa">
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="slider">
+                        <div class="slider-txt">
+                            <h1>Variedad</h1>
+                            <p>
+                                Nuestra selección de regalos para esta temporada combina detalles 
+                                encantadores, funcionales y llenos de estilo. Desde juguetes 
+                                coleccionables hasta accesorios elegantes, encontrarás opciones 
+                                ideales para sorprender a tus familiares o amigos de todas las edades.
+                            </p>
+                            <div class="botones">
+                                <a href="{{ url_for('catalogo') }}#variedad" class="btn-1">Catalogo</a>
+                            </div>
+                        </div>
+                        <div class="slider-img">
+                            <img src="{{ url_for('static', filename='images/slider2.png') }}" alt="Variedad">
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="slider">
+                        <div class="slider-txt">
+                            <h1>Adornos</h1>
+                            <p>
+                                Contamos con una amplia variedad de adornos decorativos ideales para 
+                                hogares, tiendas, oficinas y cualquier espacio que necesite un toque 
+                                especial. Nuestra línea combina diseño, calidad y estilos para todas 
+                                las temporadas, especialmente Navidad.
+                            </p>
+                            <div class="botones">
+                                <a href="{{ url_for('catalogo') }}#adorno" class="btn-1">Catalogo</a>
+                            </div>
+                        </div>
+                        <div class="slider-img">
+                            <img src="{{ url_for('static', filename='images/adorno2.jpg') }}" alt="Adorno">
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="slider">
+                        <div class="slider-txt">
+                            <h1>Envoltura de regalo</h1>
+                            <p>
+                                Transforma cualquier regalo en una experiencia inolvidable con 
+                                nuestra colección de envolturas y papeles de regalo. Diseños 
+                                elegantes, divertidos y festivos que se adaptan a todas las
+                                ocasiones: cumpleaños, aniversarios, Navidad o cualquier 
+                                celebración.
+                            </p>
+                            <div class="botones">
+                                <a href="{{ url_for('catalogo') }}#regalo" class="btn-1">Catalogo</a>
+                            </div>
+                        </div>
+                        <div class="slider-img">
+                            <img src="{{ url_for('static', filename='images/slider3.png') }}" alt="Regalo">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+</header>
+
+<section class="info container">
+    <div class="info-img">
+        <img src="{{ url_for('static', filename='images/ofet.jpg') }}" alt="Información">
+    </div>
+    <br><br>
+    <div class="info-img">
+        <img src="{{ url_for('static', filename='images/info.png') }}" alt="Información">
+    </div>
+    <br><br>
+    <div class="info-img">
+        <img src="{{ url_for('static', filename='images/distr.png') }}" alt="Información">
+    </div>
+    <div class="info-txt">
+        <h2>Información</h2>
+        <p>
+            Somos una distribuidora especializada en productos en tendencia, festivos y regalos, 
+            ofreciendo una amplia gama de artículos que encantan a todos tus 
+            clientes. Nuestra colección incluye variedad en ropa y modelos, juguetes, 
+            accesorios para mujer y artículos para envolver regalos, 
+            pensados para sorprender y emocionar.
+        </p>
+        <a href="{{ url_for('informacion') }}" class="btn-2">Mas información</a>
+    </div>
+</section>
+{% endblock %}

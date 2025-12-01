@@ -1,0 +1,765 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="compra-section">
+    <div class="container">
+        <div class="compra-header">
+            <h1>Finalizar Compra</h1>
+            <p>Complete el formulario para procesar su pedido</p>
+        </div>
+
+        <div class="compra-content">
+            <!-- Resumen del Pedido -->
+            <div class="resumen-pedido">
+                <h3>Resumen de tu Pedido</h3>
+                <div class="producto-resumen">
+                    <div class="producto-img">
+                        <img src="{{ url_for('static', filename='images/invent1.png') }}" alt="Producto">
+                    </div>
+                    <div class="producto-info">
+                        <h4>Producto Premium</h4>
+                        <p class="categoria">Categoría: Ropa</p>
+                        <p class="precio">Bs 80.80</p>
+                        <div class="cantidad">
+                            <label>Cantidad:</label>
+                            <div class="cantidad-controls">
+                                <button type="button" class="btn-cantidad" onclick="cambiarCantidad(-1)">-</button>
+                                <input type="number" id="cantidad" name="cantidad" value="1" min="1" max="10">
+                                <button type="button" class="btn-cantidad" onclick="cambiarCantidad(1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opción de Envoltura de Regalo -->
+                <div class="envoltura-regalo">
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="envoltura" name="envoltura" onchange="toggleEnvoltura()">
+                        <label for="envoltura">
+                            <span class="icono-regalo">🎁</span>
+                            ¿Desea envoltura de regalo especial?
+                            <span class="precio-extra">+ Bs 15.00</span>
+                        </label>
+                    </div>
+                    <div class="descripcion-envoltura">
+                        <p>Incluye papel de regalo navideño premium, moño dorado y tarjeta personalizada</p>
+                    </div>
+                </div>
+
+                <div class="total-resumen">
+                    <div class="subtotal">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">Bs 80.80</span>
+                    </div>
+                    <div class="envoltura-costo" id="envoltura-costo" style="display: none;">
+                        <span>Envoltura de regalo:</span>
+                        <span id="costo-envoltura">Bs 15.00</span>
+                    </div>
+                    <div class="envio">
+                        <span>Envío:</span>
+                        <span id="costo-envio">Bs 5.00</span>
+                    </div>
+                    <div class="total">
+                        <span>Total:</span>
+                        <span id="total-final">Bs 85.80</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulario de Compra -->
+            <div class="formulario-compra">
+                <form id="form-compra" method="POST" action="/procesar-compra">
+                    <!-- Información Personal -->
+                    <div class="form-section">
+                        <h3>Información Personal</h3>
+                        <div class="form-group">
+                            <label for="nombre">Nombre Completo *</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="telefono">Teléfono *</label>
+                                <input type="tel" id="telefono" name="telefono" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dirección de Envío -->
+                    <div class="form-section">
+                        <h3>Dirección de Envío</h3>
+                        <div class="form-group">
+                            <label for="direccion">Dirección *</label>
+                            <input type="text" id="direccion" name="direccion" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="ciudad">Ciudad *</label>
+                                <input type="text" id="ciudad" name="ciudad" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Método de Pago -->
+                    <div class="form-section">
+                        <h3>Método de Pago</h3>
+                        <div class="metodos-pago">
+                            <div class="metodo-pago">
+                                <input type="radio" id="efectivo" name="metodo_pago" value="efectivo" checked>
+                                <label for="efectivo">
+                                    <span class="icono-pago">💵</span>
+                                    Pago en Efectivo
+                                    <span class="badge-popular">Más Popular</span>
+                                </label>
+                            </div>
+                            <div class="metodo-pago">
+                                <input type="radio" id="tarjeta" name="metodo_pago" value="tarjeta">
+                                <label for="tarjeta">
+                                    <span class="icono-pago">💳</span>
+                                    Tarjeta de Crédito/Débito
+                                </label>
+                            </div>
+                            <div class="metodo-pago">
+                                <input type="radio" id="paypal" name="metodo_pago" value="paypal">
+                                <label for="paypal">
+                                    <span class="icono-pago">🔵</span>
+                                    PayPal
+                                </label>
+                            </div>
+                            <div class="metodo-pago">
+                                <input type="radio" id="transferencia" name="metodo_pago" value="transferencia">
+                                <label for="transferencia">
+                                    <span class="icono-pago">🏦</span>
+                                    Transferencia Bancaria
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Información de Efectivo -->
+                        <div class="info-pago" id="info-efectivo">
+                            <div class="instrucciones-efectivo">
+                                <h4>💰 Instrucciones para Pago en Efectivo</h4>
+                                <ul>
+                                    <li>Realice el pago al momento de la entrega</li>
+                                    <li>Asegúrese de tener el monto exacto o cercano</li>
+                                    <li>El repartidor llevará cambio limitado</li>
+                                    <li>Recibirá su comprobante de pago físico</li>
+                                </ul>
+                                <div class="monto-total">
+                                    <strong>Monto a pagar: <span id="monto-efectivo">Bs 85.80</span></strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Información de Tarjeta -->
+                        <div class="info-pago" id="info-tarjeta" style="display: none;">
+                            <div class="form-group">
+                                <label for="numero_tarjeta">Número de Tarjeta *</label>
+                                <input type="text" id="numero_tarjeta" name="numero_tarjeta" placeholder="1234 5678 9012 3456">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fecha_vencimiento">Fecha de Vencimiento *</label>
+                                    <input type="text" id="fecha_vencimiento" name="fecha_vencimiento" placeholder="MM/AA">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvv">CVV *</label>
+                                    <input type="text" id="cvv" name="cvv" placeholder="123">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="nombre_tarjeta">Nombre en la Tarjeta *</label>
+                                <input type="text" id="nombre_tarjeta" name="nombre_tarjeta">
+                            </div>
+                        </div>
+
+                        <!-- Información para otros métodos -->
+                        <div class="info-pago" id="info-otros" style="display: none;">
+                            <div class="instrucciones-genericas">
+                                <h4>📋 Instrucciones de Pago</h4>
+                                <p>Una vez que complete su pedido, le enviaremos las instrucciones detalladas para realizar el pago mediante el método seleccionado.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Términos y Condiciones -->
+                    <div class="form-section">
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="terminos" name="terminos" required>
+                            <label for="terminos">
+                                Acepto los <a href="#" class="link">términos y condiciones</a> 
+                                y la <a href="#" class="link">política de privacidad</a> *
+                            </label>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="newsletter" name="newsletter">
+                            <label for="newsletter">
+                                Deseo recibir ofertas especiales y novedades por email
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="form-buttons">
+                        <button type="button" class="btn-secundario" onclick="window.history.back()">
+                            ← Volver Atrás
+                        </button>
+                        <button type="submit" class="btn-principal">
+                            🎄 Confirmar Pedido 🎁
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.compra-section {
+    margin-top: 100px;
+    padding: 80px 0;
+    background: linear-gradient(135deg, #0a2e1a00 0%, #1a472a00 100%);
+    min-height: 100vh;
+}
+
+.compra-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.compra-header h1 {
+    font-size: 3rem;
+    color: #d4af37;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+.compra-header p {
+    font-size: 1.2rem;
+    color: #e8f4e8;
+    opacity: 0.9;
+}
+
+.compra-content {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.resumen-pedido {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 20px;
+    border: 2px solid rgba(212, 175, 55, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.resumen-pedido h3 {
+    color: #d4af37;
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    text-align: center;
+    border-bottom: 2px solid #d4af37;
+    padding-bottom: 10px;
+}
+
+.producto-resumen {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 15px;
+}
+
+.producto-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.producto-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.producto-info h4 {
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.categoria {
+    color: #d4af37;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.precio {
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.cantidad {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cantidad label {
+    color: #e8f4e8;
+    font-weight: 500;
+}
+
+.cantidad-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-cantidad {
+    background: #d4af37;
+    border: none;
+    color: #0a2e1a;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-cantidad:hover {
+    background: #c41e3a;
+    color: white;
+    transform: scale(1.1);
+}
+
+#cantidad {
+    width: 50px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #d4af37;
+    border-radius: 5px;
+    color: white;
+    padding: 5px;
+}
+
+/* Envoltura de Regalo */
+.envoltura-regalo {
+    margin: 25px 0;
+    padding: 20px;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 15px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.envoltura-regalo .checkbox-group label {
+    font-weight: 600;
+    color: #d4af37;
+    font-size: 1.1rem;
+}
+
+.icono-regalo {
+    font-size: 1.3rem;
+    margin-right: 8px;
+}
+
+.precio-extra {
+    background: #c41e3a;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    margin-left: 10px;
+    font-weight: 600;
+}
+
+.descripcion-envoltura {
+    margin-top: 10px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+}
+
+.descripcion-envoltura p {
+    color: #e8f4e8;
+    font-size: 0.9rem;
+    margin: 0;
+    opacity: 0.9;
+}
+
+.total-resumen {
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+    padding-top: 20px;
+}
+
+.total-resumen > div {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    color: #e8f4e8;
+    font-size: 1.1rem;
+}
+
+.envoltura-costo {
+    color: #d4af37 !important;
+    font-weight: 600;
+}
+
+.total {
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+    padding-top: 15px;
+    font-size: 1.3rem !important;
+    font-weight: 700;
+    color: #d4af37 !important;
+}
+
+/* Métodos de Pago */
+.badge-popular {
+    background: #c41e3a;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    margin-left: 10px;
+    font-weight: 600;
+}
+
+.info-pago {
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.instrucciones-efectivo h4,
+.instrucciones-genericas h4 {
+    color: #d4af37;
+    margin-bottom: 15px;
+}
+
+.instrucciones-efectivo ul {
+    color: #e8f4e8;
+    margin-bottom: 15px;
+    padding-left: 20px;
+}
+
+.instrucciones-efectivo li {
+    margin-bottom: 8px;
+    opacity: 0.9;
+}
+
+.monto-total {
+    background: rgba(212, 175, 55, 0.2);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #d4af37;
+}
+
+.monto-total strong {
+    color: #d4af37;
+    font-size: 1.2rem;
+}
+
+/* Resto de estilos se mantienen igual */
+.formulario-compra {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 40px;
+    border-radius: 20px;
+    border: 2px solid rgba(212, 175, 55, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.form-section {
+    margin-bottom: 40px;
+}
+
+.form-section h3 {
+    color: #d4af37;
+    font-size: 1.3rem;
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    padding-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #e8f4e8;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 10px;
+    color: white;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #d4af37;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+.metodos-pago {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.metodo-pago {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.metodo-pago:hover {
+    border-color: #d4af37;
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.metodo-pago input[type="radio"] {
+    width: auto;
+}
+
+.metodo-pago label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    cursor: pointer;
+    color: #e8f4e8;
+    font-weight: 500;
+}
+
+.icono-pago {
+    font-size: 1.2rem;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: auto;
+    margin-top: 5px;
+}
+
+.checkbox-group label {
+    margin: 0;
+    line-height: 1.4;
+}
+
+.link {
+    color: #d4af37;
+    text-decoration: none;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.form-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.btn-principal,
+.btn-secundario {
+    padding: 18px 35px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-principal {
+    background: linear-gradient(45deg, #c41e3a, #d4af37);
+    color: white;
+    flex: 2;
+}
+
+.btn-principal:hover {
+    background: linear-gradient(45deg, #d4af37, #c41e3a);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(196, 30, 58, 0.4);
+}
+
+.btn-secundario {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e8f4e8;
+    border: 2px solid #d4af37;
+    flex: 1;
+}
+
+.btn-secundario:hover {
+    background: rgba(212, 175, 55, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .compra-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .compra-header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-buttons {
+        flex-direction: column;
+    }
+    
+    .producto-resumen {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .cantidad {
+        justify-content: center;
+    }
+}
+</style>
+
+<script>
+const PRECIO_UNITARIO = 80.80;
+const COSTO_ENVIO = 5.00;
+const COSTO_ENVOLTURA = 15.00;
+
+function cambiarCantidad(cambio) {
+    const input = document.getElementById('cantidad');
+    let cantidad = parseInt(input.value);
+    cantidad += cambio;
+    
+    if (cantidad < 1) cantidad = 1;
+    if (cantidad > 10) cantidad = 10;
+    
+    input.value = cantidad;
+    actualizarTotal();
+}
+
+function toggleEnvoltura() {
+    const envolturaCheckbox = document.getElementById('envoltura');
+    const envolturaCosto = document.getElementById('envoltura-costo');
+    
+    if (envolturaCheckbox.checked) {
+        envolturaCosto.style.display = 'flex';
+    } else {
+        envolturaCosto.style.display = 'none';
+    }
+    
+    actualizarTotal();
+}
+
+function actualizarTotal() {
+    const cantidad = parseInt(document.getElementById('cantidad').value);
+    const envolturaCheckbox = document.getElementById('envoltura');
+    
+    const subtotal = PRECIO_UNITARIO * cantidad;
+    const costoEnvoltura = envolturaCheckbox.checked ? COSTO_ENVOLTURA : 0;
+    const total = subtotal + costoEnvoltura + COSTO_ENVIO;
+    
+    document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+    document.getElementById('costo-envoltura').textContent = `$${COSTO_ENVOLTURA.toFixed(2)}`;
+    document.getElementById('total-final').textContent = `$${total.toFixed(2)}`;
+    document.getElementById('monto-efectivo').textContent = `$${total.toFixed(2)}`;
+}
+
+// Mostrar/ocultar información según método de pago
+document.querySelectorAll('input[name="metodo_pago"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        // Ocultar todos los paneles de información
+        document.querySelectorAll('.info-pago').forEach(panel => {
+            panel.style.display = 'none';
+        });
+        
+        // Mostrar el panel correspondiente
+        if (this.value === 'efectivo') {
+            document.getElementById('info-efectivo').style.display = 'block';
+        } else if (this.value === 'tarjeta') {
+            document.getElementById('info-tarjeta').style.display = 'block';
+        } else {
+            document.getElementById('info-otros').style.display = 'block';
+        }
+    });
+});
+
+// Validación del formulario
+document.getElementById('form-compra').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const metodoPago = document.querySelector('input[name="metodo_pago"]:checked').value;
+    const envoltura = document.getElementById('envoltura').checked;
+    
+    let mensaje = '🎉 ¡Pedido confirmado exitosamente! 🎁\n\n';
+    mensaje += `Método de pago: ${metodoPago.toUpperCase()}\n`;
+    mensaje += `Envoltura de regalo: ${envoltura ? 'SÍ' : 'NO'}\n`;
+    mensaje += `Total: ${document.getElementById('total-final').textContent}\n\n`;
+    mensaje += 'Te contactaremos pronto para coordinar la entrega.';
+    
+    alert(mensaje);
+    
+    // Redirigir a página principal (simulado)
+    setTimeout(() => {
+        window.location.href = '/';
+    }, 3000);
+});
+
+// Inicializar
+document.addEventListener('DOMContentLoaded', function() {
+    // Mostrar información de efectivo por defecto
+    document.getElementById('info-efectivo').style.display = 'block';
+    actualizarTotal();
+});
+</script>
+{% endblock %}
